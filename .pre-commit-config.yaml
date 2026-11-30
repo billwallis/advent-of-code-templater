@@ -45,7 +45,12 @@ repos:
       - id: banned-python-code
       - id: check-filename-pattern
         files: '^tests/.*\.py$'
-        exclude: '^.*/(conftest|__init__)\.py$'
+        exclude: |
+            (?x)^(
+                .*/conftest.py|
+                .*/__init__.py|
+                tests/.*/(fixtures|template)/.*
+            )$
         args: ["--name-only", "--regex", '^test__.*\.py$']
       - id: check-github-codeowners
       - id: check-no-commit-comment
