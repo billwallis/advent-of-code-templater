@@ -49,7 +49,7 @@ repos:
             (?x)^(
                 .*/conftest.py|
                 .*/__init__.py|
-                tests/.*/(fixtures|template)/.*
+                tests/.*/(fixtures|templates)/.*
             )$
         args: ["--name-only", "--regex", '^test__.*\.py$']
       - id: check-github-codeowners
