@@ -30,12 +30,16 @@ def _get_version() -> str:
 
 def _create(args: argparse.Namespace) -> int:
     with warnings.catch_warnings(record=True) as record:
-        daily_files.create_files(
-            year=args.year,
-            day=args.day,
-            template_path=args.template_dir,
-            solution_root=args.solution_dir,
-        )
+        try:
+            daily_files.create_files(
+                year=args.year,
+                day=args.day,
+                template_path=args.template_dir,
+                solution_root=args.solution_dir,
+            )
+        except Exception as err:
+            print(colour(f"error: {err}", RED))
+            return 1
 
     for warning in record:
         print(colour(f"warning: {warning.message}", YELLOW))
