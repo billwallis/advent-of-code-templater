@@ -48,9 +48,6 @@ testpaths = ["tests"]
 [tool.coverage]
 run.source = ["src", "tests"]
 run.plugins = ["covdefaults"]  # https://youtu.be/70T6OxKwxm0
-run.omit = [
-    "tests/advent_of_code_templater/template/main.py",  # template file, not a test file
-]
 report.fail_under = 100
 report.exclude_lines = [
     "@pytest.mark.skip",
